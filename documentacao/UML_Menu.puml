@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Menu Principal
+
+class Main {
+    {static} + main(args : String[]) : void
+}
+
+class MainPesquisarEquipes
+class MainPesquisarPilotos
+class MainPesquisarVeiculos
+class MainPesquisarCampeonatos
+class MainPesquisarCircuitos
+class MainPesquisarCorridas
+class MainPesquisarResultados
+class MainPesquisarVoltas
+class MainPesquisarPenalidades
+class MainRelatorios
+
+class EquipeBO {
+    + inserir(equipe : Equipe) : boolean
+    + alterar(equipe : Equipe) : boolean
+    + excluir(equipe : Equipe) : boolean
+}
+
+class Equipe {
+    - codigo : int
+    - descricao : String
+}
+
+Main ..> MainPesquisarEquipes
+Main ..> MainPesquisarPilotos
+Main ..> MainPesquisarVeiculos
+Main ..> MainPesquisarCampeonatos
+Main ..> MainPesquisarCircuitos
+Main ..> MainPesquisarCorridas
+Main ..> MainPesquisarResultados
+Main ..> MainPesquisarVoltas
+Main ..> MainPesquisarPenalidades
+Main ..> MainRelatorios
+
+Main ..> EquipeBO
+Main ..> Equipe
+
+EquipeBO ..> Equipe
+
+@enduml

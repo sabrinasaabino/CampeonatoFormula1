@@ -1,0 +1,97 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Persistencia de Circuitos
+
+class Circuito {
+
+    - codigo : int
+    - nome : String
+    - pais : String
+
+    + Circuito()
+    + Circuito(codigo : int)
+    + Circuito(nome : String, pais : String)
+    + Circuito(codigo : int, nome : String, pais : String)
+
+    + getCodigo() : int
+    + setCodigo(codigo : int) : void
+
+    + getNome() : String
+    + setNome(nome : String) : void
+
+    + getPais() : String
+    + setPais(pais : String) : void
+
+    + toString() : String
+}
+
+class CircuitoDAO {
+
+    ~ NOMEDATABELA : String {readOnly}
+
+    + inserir(circuito : Circuito) : boolean
+    + alterar(circuito : Circuito) : boolean
+    + excluir(circuito : Circuito) : boolean
+
+    + procurarPorCodigo(circuito : Circuito) : Circuito
+
+    + procurarPorNomePais(circuito : Circuito) : Circuito
+
+    + existe(circuito : Circuito) : boolean
+
+    + pesquisarTodos() : List<Circuito>
+    + montarLista(rs : ResultSet) : List<Circuito>
+}
+
+class CircuitoBO {
+
+    - validar(circuito : Circuito) : boolean
+
+    + inserir(circuito : Circuito) : boolean
+    + alterar(circuito : Circuito) : boolean
+    + excluir(circuito : Circuito) : boolean
+
+    + procurarPorCodigo(circuito : Circuito) : Circuito
+
+    + procurarPorNomePais(circuito : Circuito) : Circuito
+
+    + existe(circuito : Circuito) : boolean
+
+    + pesquisarTodos() : List<Circuito>
+}
+
+class Conexao {
+
+    {static} ~ NOME_DO_BANCO : String {readOnly}
+
+    {static} + conectar() : Connection
+}
+
+class MainPesquisarCircuitos {
+
+    {static} + main(args : String[]) : void
+}
+
+class MainTesteCadastroCircuito {
+
+    {static} + main(args : String[]) : void
+}
+
+CircuitoBO ..> CircuitoDAO
+CircuitoBO ..> Circuito
+
+CircuitoDAO ..> Circuito
+CircuitoDAO ..> Conexao
+
+MainPesquisarCircuitos ..> CircuitoBO
+MainPesquisarCircuitos ..> Circuito
+
+MainTesteCadastroCircuito ..> CircuitoBO
+MainTesteCadastroCircuito ..> Circuito
+
+@enduml

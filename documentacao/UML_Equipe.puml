@@ -1,0 +1,89 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Persistencia de Equipes
+
+class Equipe {
+
+    - codigo : int
+    - descricao : String
+
+    + Equipe()
+    + Equipe(codigo : int)
+    + Equipe(descricao : String)
+    + Equipe(codigo : int, descricao : String)
+
+    + getCodigo() : int
+    + setCodigo(codigo : int) : void
+
+    + getDescricao() : String
+    + setDescricao(descricao : String) : void
+
+    + toString() : String
+}
+
+class EquipeDAO {
+
+    ~ NOMEDATABELA : String {readOnly}
+
+    + inserir(equipe : Equipe) : boolean
+    + alterar(equipe : Equipe) : boolean
+    + excluir(equipe : Equipe) : boolean
+
+    + procurarPorCodigo(equipe : Equipe) : Equipe
+    + procurarPorDescricao(equipe : Equipe) : Equipe
+
+    + existe(equipe : Equipe) : boolean
+
+    + pesquisarTodos() : List<Equipe>
+    + montarLista(rs : ResultSet) : List<Equipe>
+}
+
+class EquipeBO {
+
+    + inserir(equipe : Equipe) : boolean
+    + alterar(equipe : Equipe) : boolean
+    + excluir(equipe : Equipe) : boolean
+
+    + procurarPorCodigo(equipe : Equipe) : Equipe
+    + procurarPorDescricao(equipe : Equipe) : Equipe
+
+    + existe(equipe : Equipe) : boolean
+
+    + pesquisarTodos() : List<Equipe>
+}
+
+class Conexao {
+
+    {static} ~ NOME_DO_BANCO : String {readOnly}
+
+    {static} + conectar() : Connection
+}
+
+class MainPesquisarEquipes {
+
+    {static} + main(args : String[]) : void
+}
+
+class MainTesteCadastroEquipe {
+
+    {static} + main(args : String[]) : void
+}
+
+MainPesquisarEquipes ..> EquipeBO
+MainPesquisarEquipes ..> Equipe
+
+MainTesteCadastroEquipe ..> EquipeBO
+MainTesteCadastroEquipe ..> Equipe
+
+EquipeBO ..> EquipeDAO
+EquipeBO ..> Equipe
+
+EquipeDAO ..> Equipe
+EquipeDAO ..> Conexao
+
+@enduml

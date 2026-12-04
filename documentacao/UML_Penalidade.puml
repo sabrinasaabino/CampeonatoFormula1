@@ -1,0 +1,205 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Persistencia de Penalidades
+
+class Penalidade {
+
+    - codigo : int
+    - resultado : Resultado
+    - descricao : String
+    - segundos : int
+
+    + Penalidade()
+    + Penalidade(codigo : int)
+    + Penalidade(resultado : Resultado, descricao : String, segundos : int)
+    + Penalidade(codigo : int, resultado : Resultado, descricao : String, segundos : int)
+
+    + getCodigo() : int
+    + setCodigo(codigo : int) : void
+
+    + getResultado() : Resultado
+    + setResultado(resultado : Resultado) : void
+
+    + getDescricao() : String
+    + setDescricao(descricao : String) : void
+
+    + getSegundos() : int
+    + setSegundos(segundos : int) : void
+
+    + toString() : String
+}
+
+class PenalidadeDAO {
+
+    ~ NOMEDATABELA : String {readOnly}
+
+    + inserir(penalidade : Penalidade) : boolean
+    + alterar(penalidade : Penalidade) : boolean
+    + excluir(penalidade : Penalidade) : boolean
+
+    + procurarPorCodigo(penalidade : Penalidade) : Penalidade
+
+    + existe(penalidade : Penalidade) : boolean
+
+    + pesquisarTodos() : List<Penalidade>
+    + pesquisarPorResultado(resultado : Resultado) : List<Penalidade>
+
+    + montarLista(rs : ResultSet) : List<Penalidade>
+}
+
+class PenalidadeBO {
+
+    - validar(penalidade : Penalidade) : boolean
+
+    + inserir(penalidade : Penalidade) : boolean
+    + alterar(penalidade : Penalidade) : boolean
+    + excluir(penalidade : Penalidade) : boolean
+
+    + procurarPorCodigo(penalidade : Penalidade) : Penalidade
+
+    + existe(penalidade : Penalidade) : boolean
+
+    + pesquisarTodos() : List<Penalidade>
+    + pesquisarPorResultado(resultado : Resultado) : List<Penalidade>
+}
+
+class Resultado {
+
+    - codigo : int
+    - corrida : Corrida
+    - piloto : Piloto
+    - veiculo : Veiculo
+    - posicao : int
+    - situacao : String
+
+    + Resultado(codigo : int)
+    + getCodigo() : int
+    + getCorrida() : Corrida
+    + getPiloto() : Piloto
+    + getVeiculo() : Veiculo
+    + toString() : String
+}
+
+class ResultadoDAO {
+
+    + procurarPorCodigo(resultado : Resultado) : Resultado
+}
+
+class ResultadoBO {
+
+    + inserir(resultado : Resultado) : boolean
+    + excluir(resultado : Resultado) : boolean
+    + procurarPorCorridaPiloto(resultado : Resultado) : Resultado
+}
+
+class CampeonatoBO {
+
+    + inserir(campeonato : Campeonato) : boolean
+    + excluir(campeonato : Campeonato) : boolean
+    + procurarPorDescricaoTemporada(campeonato : Campeonato) : Campeonato
+}
+
+class CircuitoBO {
+
+    + inserir(circuito : Circuito) : boolean
+    + excluir(circuito : Circuito) : boolean
+    + procurarPorNomePais(circuito : Circuito) : Circuito
+}
+
+class CorridaBO {
+
+    + inserir(corrida : Corrida) : boolean
+    + excluir(corrida : Corrida) : boolean
+    + procurarPorEtapaCampeonato(corrida : Corrida) : Corrida
+}
+
+class PilotoBO {
+
+    + procurarPorNumero(piloto : Piloto) : Piloto
+}
+
+class VeiculoBO {
+
+    + inserir(veiculo : Veiculo) : boolean
+    + excluir(veiculo : Veiculo) : boolean
+    + procurarPorIdentificacao(veiculo : Veiculo) : Veiculo
+}
+
+class Campeonato
+class Circuito
+class Corrida
+class Piloto
+class Veiculo
+
+class Conexao {
+
+    {static} ~ NOME_DO_BANCO : String {readOnly}
+
+    {static} + conectar() : Connection
+}
+
+class MainPesquisarPenalidades {
+
+    {static} + main(args : String[]) : void
+}
+
+class MainTesteCadastroPenalidade {
+
+    {static} + main(args : String[]) : void
+}
+
+Penalidade "0..*" --> "1" Resultado : pertence
+
+Resultado "0..*" --> "1" Corrida : registra
+Resultado "0..*" --> "1" Piloto : identifica
+Resultado "0..*" --> "1" Veiculo : utiliza
+
+Corrida "0..*" --> "1" Campeonato : integra
+Corrida "0..*" --> "1" Circuito : ocorre em
+
+PenalidadeBO ..> PenalidadeDAO
+PenalidadeBO ..> Penalidade
+PenalidadeBO ..> Resultado
+
+PenalidadeDAO ..> Penalidade
+PenalidadeDAO ..> Resultado
+PenalidadeDAO ..> ResultadoDAO
+PenalidadeDAO ..> Conexao
+
+ResultadoDAO ..> Resultado
+ResultadoDAO ..> Conexao
+
+ResultadoBO ..> ResultadoDAO
+ResultadoBO ..> Resultado
+
+CampeonatoBO ..> Campeonato
+CircuitoBO ..> Circuito
+CorridaBO ..> Corrida
+PilotoBO ..> Piloto
+VeiculoBO ..> Veiculo
+
+MainPesquisarPenalidades ..> PenalidadeBO
+MainPesquisarPenalidades ..> Penalidade
+
+MainTesteCadastroPenalidade ..> PenalidadeBO
+MainTesteCadastroPenalidade ..> ResultadoBO
+MainTesteCadastroPenalidade ..> CampeonatoBO
+MainTesteCadastroPenalidade ..> CircuitoBO
+MainTesteCadastroPenalidade ..> CorridaBO
+MainTesteCadastroPenalidade ..> PilotoBO
+MainTesteCadastroPenalidade ..> VeiculoBO
+
+MainTesteCadastroPenalidade ..> Penalidade
+MainTesteCadastroPenalidade ..> Resultado
+MainTesteCadastroPenalidade ..> Campeonato
+MainTesteCadastroPenalidade ..> Circuito
+MainTesteCadastroPenalidade ..> Corrida
+MainTesteCadastroPenalidade ..> Piloto
+MainTesteCadastroPenalidade ..> Veiculo
+
+@enduml

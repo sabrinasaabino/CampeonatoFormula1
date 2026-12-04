@@ -1,0 +1,188 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Persistencia de Corridas
+
+class Corrida {
+
+    - codigo : int
+    - etapa : int
+    - dataCorrida : String
+    - campeonato : Campeonato
+    - circuito : Circuito
+
+    + Corrida()
+    + Corrida(codigo : int)
+    + Corrida(etapa : int, dataCorrida : String, campeonato : Campeonato, circuito : Circuito)
+    + Corrida(codigo : int, etapa : int, dataCorrida : String, campeonato : Campeonato, circuito : Circuito)
+
+    + getCodigo() : int
+    + setCodigo(codigo : int) : void
+
+    + getEtapa() : int
+    + setEtapa(etapa : int) : void
+
+    + getDataCorrida() : String
+    + setDataCorrida(dataCorrida : String) : void
+
+    + getCampeonato() : Campeonato
+    + setCampeonato(campeonato : Campeonato) : void
+
+    + getCircuito() : Circuito
+    + setCircuito(circuito : Circuito) : void
+
+    + toString() : String
+}
+
+class CorridaDAO {
+
+    ~ NOMEDATABELA : String {readOnly}
+
+    + inserir(corrida : Corrida) : boolean
+    + alterar(corrida : Corrida) : boolean
+    + excluir(corrida : Corrida) : boolean
+
+    + procurarPorCodigo(corrida : Corrida) : Corrida
+
+    + procurarPorEtapaCampeonato(corrida : Corrida) : Corrida
+
+    + existe(corrida : Corrida) : boolean
+
+    + pesquisarTodos() : List<Corrida>
+
+    + pesquisarPorCampeonato(campeonato : Campeonato) : List<Corrida>
+
+    + montarLista(rs : ResultSet) : List<Corrida>
+}
+
+class CorridaBO {
+
+    - validar(corrida : Corrida) : boolean
+
+    + inserir(corrida : Corrida) : boolean
+    + alterar(corrida : Corrida) : boolean
+    + excluir(corrida : Corrida) : boolean
+
+    + procurarPorCodigo(corrida : Corrida) : Corrida
+
+    + procurarPorEtapaCampeonato(corrida : Corrida) : Corrida
+
+    + existe(corrida : Corrida) : boolean
+
+    + pesquisarTodos() : List<Corrida>
+
+    + pesquisarPorCampeonato(campeonato : Campeonato) : List<Corrida>
+}
+
+class Campeonato {
+
+    - codigo : int
+    - descricao : String
+    - temporada : int
+
+    + Campeonato(codigo : int)
+    + Campeonato(descricao : String, temporada : int)
+    + getCodigo() : int
+    + getDescricao() : String
+    + getTemporada() : int
+    + toString() : String
+}
+
+class Circuito {
+
+    - codigo : int
+    - nome : String
+    - pais : String
+
+    + Circuito(codigo : int)
+    + Circuito(nome : String, pais : String)
+    + getCodigo() : int
+    + getNome() : String
+    + getPais() : String
+    + toString() : String
+}
+
+class CampeonatoDAO {
+
+    + procurarPorCodigo(campeonato : Campeonato) : Campeonato
+}
+
+class CircuitoDAO {
+
+    + procurarPorCodigo(circuito : Circuito) : Circuito
+}
+
+class CampeonatoBO {
+
+    + inserir(campeonato : Campeonato) : boolean
+    + excluir(campeonato : Campeonato) : boolean
+    + procurarPorDescricaoTemporada(campeonato : Campeonato) : Campeonato
+}
+
+class CircuitoBO {
+
+    + inserir(circuito : Circuito) : boolean
+    + excluir(circuito : Circuito) : boolean
+    + procurarPorNomePais(circuito : Circuito) : Circuito
+}
+
+class Conexao {
+
+    {static} ~ NOME_DO_BANCO : String {readOnly}
+
+    {static} + conectar() : Connection
+}
+
+class MainPesquisarCorridas {
+
+    {static} + main(args : String[]) : void
+}
+
+class MainTesteCadastroCorrida {
+
+    {static} + main(args : String[]) : void
+}
+
+Corrida "0..*" --> "1" Campeonato : integra
+Corrida "0..*" --> "1" Circuito : ocorre em
+
+CorridaBO ..> CorridaDAO
+CorridaBO ..> Corrida
+CorridaBO ..> Campeonato
+
+CorridaDAO ..> Corrida
+CorridaDAO ..> Campeonato
+CorridaDAO ..> Circuito
+
+CorridaDAO ..> CampeonatoDAO
+CorridaDAO ..> CircuitoDAO
+CorridaDAO ..> Conexao
+
+CampeonatoDAO ..> Campeonato
+CampeonatoDAO ..> Conexao
+
+CircuitoDAO ..> Circuito
+CircuitoDAO ..> Conexao
+
+CampeonatoBO ..> CampeonatoDAO
+CampeonatoBO ..> Campeonato
+
+CircuitoBO ..> CircuitoDAO
+CircuitoBO ..> Circuito
+
+MainPesquisarCorridas ..> CorridaBO
+MainPesquisarCorridas ..> Corrida
+
+MainTesteCadastroCorrida ..> CorridaBO
+MainTesteCadastroCorrida ..> CampeonatoBO
+MainTesteCadastroCorrida ..> CircuitoBO
+
+MainTesteCadastroCorrida ..> Corrida
+MainTesteCadastroCorrida ..> Campeonato
+MainTesteCadastroCorrida ..> Circuito
+
+@endumls

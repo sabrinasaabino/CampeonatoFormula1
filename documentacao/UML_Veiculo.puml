@@ -1,0 +1,119 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+hide circle
+
+title F1 Manager - Persistencia de Veiculos
+
+class Veiculo {
+
+    - codigo : int
+    - identificacao : String
+    - equipe : Equipe
+
+    + Veiculo()
+    + Veiculo(codigo : int)
+    + Veiculo(identificacao : String, equipe : Equipe)
+    + Veiculo(codigo : int, identificacao : String, equipe : Equipe)
+
+    + getCodigo() : int
+    + setCodigo(codigo : int) : void
+
+    + getIdentificacao() : String
+    + setIdentificacao(identificacao : String) : void
+
+    + getEquipe() : Equipe
+    + setEquipe(equipe : Equipe) : void
+
+    + toString() : String
+}
+
+class VeiculoDAO {
+
+    ~ NOMEDATABELA : String {readOnly}
+
+    + inserir(veiculo : Veiculo) : boolean
+    + alterar(veiculo : Veiculo) : boolean
+    + excluir(veiculo : Veiculo) : boolean
+
+    + procurarPorCodigo(veiculo : Veiculo) : Veiculo
+    + procurarPorIdentificacao(veiculo : Veiculo) : Veiculo
+
+    + existe(veiculo : Veiculo) : boolean
+
+    + pesquisarTodos() : List<Veiculo>
+    + montarLista(rs : ResultSet) : List<Veiculo>
+}
+
+class VeiculoBO {
+
+    - validar(veiculo : Veiculo) : boolean
+
+    + inserir(veiculo : Veiculo) : boolean
+    + alterar(veiculo : Veiculo) : boolean
+    + excluir(veiculo : Veiculo) : boolean
+
+    + procurarPorCodigo(veiculo : Veiculo) : Veiculo
+    + procurarPorIdentificacao(veiculo : Veiculo) : Veiculo
+
+    + existe(veiculo : Veiculo) : boolean
+
+    + pesquisarTodos() : List<Veiculo>
+}
+
+class Equipe {
+
+    - codigo : int
+    - descricao : String
+
+    + Equipe(codigo : int)
+    + getCodigo() : int
+    + getDescricao() : String
+    + toString() : String
+}
+
+class EquipeDAO {
+
+    + procurarPorCodigo(equipe : Equipe) : Equipe
+}
+
+class Conexao {
+
+    {static} ~ NOME_DO_BANCO : String {readOnly}
+
+    {static} + conectar() : Connection
+}
+
+class MainPesquisarVeiculos {
+
+    {static} + main(args : String[]) : void
+}
+
+class MainTesteCadastroVeiculo {
+
+    {static} + main(args : String[]) : void
+}
+
+Veiculo "0..*" --> "1" Equipe : pertence
+
+VeiculoBO ..> VeiculoDAO
+VeiculoBO ..> Veiculo
+
+VeiculoDAO ..> Veiculo
+VeiculoDAO ..> Equipe
+VeiculoDAO ..> EquipeDAO
+VeiculoDAO ..> Conexao
+
+EquipeDAO ..> Equipe
+EquipeDAO ..> Conexao
+
+MainPesquisarVeiculos ..> VeiculoBO
+MainPesquisarVeiculos ..> Veiculo
+
+MainTesteCadastroVeiculo ..> VeiculoBO
+MainTesteCadastroVeiculo ..> Veiculo
+MainTesteCadastroVeiculo ..> Equipe
+
+@enduml
