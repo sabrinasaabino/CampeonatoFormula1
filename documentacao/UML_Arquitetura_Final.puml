@@ -1,0 +1,35 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+
+top to bottom direction
+
+title F1 Manager - Arquitetura do Sistema
+
+package "com.classes.Main" as MAIN {
+}
+
+package "com.classes.BO" as BO {
+}
+
+package "com.classes.DAO" as DAO {
+}
+
+package "com.classes.DTO" as DTO {
+}
+
+package "com.classes.Conexao" as CONEXAO {
+}
+
+MAIN ..> BO
+MAIN ..> DTO
+
+BO ..> DAO
+BO ..> DTO
+
+DAO ..> DTO
+DAO ..> CONEXAO
+
+@enduml
